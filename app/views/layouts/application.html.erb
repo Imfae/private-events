@@ -18,6 +18,10 @@
   </head>
 
   <body>
+    <%= render "layouts/navigation" %>
+    <% flash.each do |name, message| %>
+      <div class="<%= name %>"><strong><%= message %></strong></div>
+    <% end %>
     <%= yield %>
   </body>
 </html>

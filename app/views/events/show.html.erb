@@ -1,0 +1,41 @@
+<h1><%= @event.title.capitalize %></h1>
+<% if user_signed_in? && current_user == @event.creator %>
+    <%= link_to "Edit Event", edit_event_path(@event) %>
+    <%= link_to "Delete Event", @event, data: { turbo_method: :delete, 
+    turbo_confirm: "The event will be deleted, and users' registrations will be canceled. Are you sure you want to do this?" }%>
+    <%= form_with model: Registration.new do |form| %>
+        <%= hidden_field_tag 'event_id', @event.id %>
+        <%= form.label :attendee_id, 'Invite a user' %>
+        <%= form.select :attendee_id, User.all.map { |user| [user.username, user.id] }%>
+        <%= form.submit 'Add user!' %>
+    <% end %>
+<% end %>
+
+<div><strong>Overview</strong></div>
+<div><%= @event.description %></div><br>
+<div><strong>Key Information</strong></div>
+<div>Venue: <%= @event.venue %> | Start time: <%= @event.date %></div><br>
+
+<div>
+    <% if user_signed_in? && current_user.attended_events.exists?(@event.id) %>
+        <%= form_with url: registration_path, method: :delete do |form| %>
+            <%= form.submit 'Unregister from the event' %>
+        <% end %>
+    <% else %>
+        <% if @event.date > DateTime.now %>
+            <%= form_with model: Registration.new do |form| %>
+                <%= hidden_field_tag 'event_id', @event.id %>
+                <%= form.submit 'Register for the event!' %>
+            <% end %>
+        <% else %>
+            <div><strong>Registration for this event is closed!</strong></div>
+        <% end %>
+    <% end %>
+</div>
+
+<h3>Users registered:</h3>
+<ul>
+    <% @event.attendees.each do |attendee| %>
+        <li><%= attendee.username %></li>
+    <% end %>
+</ul>

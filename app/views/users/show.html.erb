@@ -1,0 +1,25 @@
+<h1>Your Events</h1>
+<h2>Events You are Attending</h2>
+<ul>
+    <h3>Upcoming</h3>
+    <% @attended_events.where("date >= ?", DateTime.now).each do |event| %>
+        <li><%= link_to event.title.capitalize, event %></li>
+        <div>Date: <%= event.date %></div>
+        <div>Venue: <%= event.venue %></div>
+    <% end %>
+
+    <h3>Past</h3>
+    <% @attended_events.where("date < ?", DateTime.now).each do |event| %>
+        <li><%= link_to event.title.capitalize, event %></li>
+        <div>Date: <%= event.date %></div>
+        <div>Venue: <%= event.venue %></div>
+    <% end %>
+</ul>
+<h2>Events You Created</h2>
+<ul>
+    <% @events.each do |event| %>
+        <li><%= link_to event.title.capitalize, event %></li>
+        <div>Date: <%= event.date %></div>
+        <div>Venue: <%= event.venue %></div>
+    <% end %>
+</ul>

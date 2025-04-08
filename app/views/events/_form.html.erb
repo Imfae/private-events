@@ -1,0 +1,22 @@
+<ul>
+<% if @event.errors %>
+    <% @event.errors.each do |error| %>
+        <li><%= error.full_message %></li>
+    <% end %>
+<% end %>
+</ul>
+<%= form_with model: @event do |form| %>
+    <h3><%= form.label :title, "Title of your event" %></h3>
+    <%= form.text_field :title %><br>
+    <h3><%= form.label :venue, "Venue of your event" %></h3>
+    <%= form.text_field :venue %><br>
+    <h3><%= form.label :date, "Starting date of your event" %></h3>
+    <%= form.datetime_field 'date' %><br>
+    <h3><%= form.label :description, "Description of your event" %></h3>
+    <%= form.text_area :description %><br>
+    <div>
+        <%= form.check_box :private %>
+        <%= form.label :private, "Make your event private" %>
+    </div>
+    <%= form.submit %>
+<% end %>

@@ -1,0 +1,25 @@
+<h1>Find the Event of Your Life!</h1>
+<h2>Upcoming events</h2>
+<ul>
+    <% @events.upcoming.each do |event| %>
+        <% if !event.private %>
+            <li>
+                <div><%= link_to event.title.capitalize, event %></div>
+                <div>Date: <%= event.date %></div>
+                <div>Venue: <%= event.venue %></div>
+            </li>
+        <% end %>
+    <% end %>
+</ul>
+<h2>Past events</h2>
+<ul>
+    <% @events.past.each do |event| %>
+        <% if !event.private %>
+            <li>
+                <div><%= link_to event.title.capitalize, event %></div>
+                <div>Date: <%= event.date %></div>
+                <div>Venue: <%= event.venue %></div>
+            </li><br>
+        <% end %>
+    <% end %>
+</ul>
