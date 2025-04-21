@@ -18,6 +18,7 @@
   </head>
 
   <body>
+    <%= render "layouts/invitation_notice" %>
     <%= render "layouts/navigation" %>
     <% flash.each do |name, message| %>
       <div class="<%= name %>"><strong><%= message %></strong></div>

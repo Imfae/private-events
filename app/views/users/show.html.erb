@@ -3,16 +3,22 @@
 <ul>
     <h3>Upcoming</h3>
     <% @attended_events.where("date >= ?", DateTime.now).each do |event| %>
-        <li><%= link_to event.title.capitalize, event %></li>
-        <div>Date: <%= event.date %></div>
-        <div>Venue: <%= event.venue %></div>
+        <% regist = event.registrations.find_by(attendee_id: current_user.id) %>
+        <% if regist.no_invite? || regist.accepted? %>
+            <li><%= link_to event.title.capitalize, event %></li>
+            <div>Date: <%= event.date %></div>
+            <div>Venue: <%= event.venue %></div>
+        <% end %>
     <% end %>
 
     <h3>Past</h3>
     <% @attended_events.where("date < ?", DateTime.now).each do |event| %>
-        <li><%= link_to event.title.capitalize, event %></li>
-        <div>Date: <%= event.date %></div>
-        <div>Venue: <%= event.venue %></div>
+        <% regist = event.registrations.find_by(attendee_id: current_user.id) %>
+        <% if regist.no_invite? || regist.accepted? %>
+            <li><%= link_to event.title.capitalize, event %></li>
+            <div>Date: <%= event.date %></div>
+            <div>Venue: <%= event.venue %></div>
+        <% end %>
     <% end %>
 </ul>
 <h2>Events You Created</h2>

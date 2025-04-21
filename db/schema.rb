@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_04_06_145849) do
+ActiveRecord::Schema[7.2].define(version: 2025_04_11_134248) do
   create_table "events", force: :cascade do |t|
     t.string "venue"
     t.datetime "date"
@@ -19,7 +19,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_04_06_145849) do
     t.integer "creator_id", null: false
     t.string "title"
     t.text "description"
-    t.boolean "private"
+    t.boolean "private", default: false
     t.index ["creator_id"], name: "index_events_on_creator_id"
   end
 
@@ -28,6 +28,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_04_06_145849) do
     t.integer "attended_event_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "invitation_accepted", default: 0
     t.index ["attended_event_id"], name: "index_registrations_on_attended_event_id"
     t.index ["attendee_id"], name: "index_registrations_on_attendee_id"
   end

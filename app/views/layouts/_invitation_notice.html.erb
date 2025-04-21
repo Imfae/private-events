@@ -1,0 +1,7 @@
+<% if user_signed_in? %>
+    <% Registration.where(attendee_id: current_user.id).where(invitation_accepted: :no_accept).each do |register| %>
+        ALERT: You're invited to the event <%= link_to "#{register.attended_event.title}", event_path(register.attended_event) %>!
+        <div style="display: inline-block"><%= button_to 'Accept!', regist_registration_path(register), method: :patch, params: {event_id: register.attended_event, invitation_accepted: :accepted} %></div>
+        <div style="display: inline-block"><%= button_to 'Decline!', regist_registration_path(register), method: :delete, params: { event_id: register.attended_event } %></div>
+    <% end %>
+<% end %>
