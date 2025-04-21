@@ -6,7 +6,7 @@
     <% else %>
         <%= link_to "Sign up/Login", new_user_session_path %>
     <% end %>
-    <%= link_to "Create Event", new_event_path %>
+    <%= link_to "Create Event", new_event_path, data: { turbo: false } %>
 
     <%= link_to "Profile", user_path(current_user) if user_signed_in?%>
 </div>

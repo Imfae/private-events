@@ -3,9 +3,12 @@ class Regist::RegistrationsController < ApplicationController
 
   def create
     if Registration.registration_exists?(params[:attendee_id], params[:event_id])
-      flash[:error] = "Error: User already registered!"
+      flash[:error] = "Error: User already in record!"
     else
-      Event.find(params[:event_id]).registrations.create(attendee_id: params[:attendee_id], invitation_accepted: (params[:invitation] || "no_invite"))
+      Event.find(params[:event_id]).registrations.create(attendee_id: params[:attendee_id]) do |r|
+        r.invitation_accepted = params[:invitation] if params[:invitation]
+      end
+      params[:invitation] ? flash[:success] = "User invited!" : flash[:success] = "User registered!"
     end
     redirect_to event_path(params[:event_id])
   end

@@ -10,7 +10,7 @@
             <%= hidden_field_tag 'invitation', 'no_accept' %>
             <%= form.label :attendee_id, 'Invite a user' %>
             <%= form.select :attendee_id, User.all.map { |user| [user.username, user.id] }%>
-            <%= form.submit 'Invite!', data: { turbo_confirm: "Invitation sent!" } %>
+            <%= form.submit 'Invite!' %>
         <% end %>
     <% end %>
 <% end %>
@@ -43,7 +43,7 @@
 <h3>Users registered:</h3>
 <ul>
     <% @event.registrations.each do |registration| %>
-        <% if registration.no_invite? || registration.accepted? %>
+        <% if !registration.no_accept? %>
             <li><%= registration.attendee.username %></li>
         <% end %>
     <% end %>
